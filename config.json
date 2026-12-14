@@ -12,6 +12,11 @@
       "icon": "custom.ico"
     },
     {
+      "path": "School",
+      "display_name": "학교",
+      "icon": "school.ico"
+    },
+    {
       "path": "Develop/Game",
       "icon": "dev_detail/Game.ico"
     },
