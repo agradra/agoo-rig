@@ -8,8 +8,6 @@ Windows 초기 세팅 시 PowerShell 한 줄로 개인 워크스페이스 폴더
 irm https://raw.githubusercontent.com/agradra/agoo-rig/main/run.ps1 | iex
 ```
 
-> **안전성:** 이미 존재하는 폴더와 내부 파일은 절대 삭제하거나 수정하지 않으며, `desktop.ini`와 폴더 속성만 안전하게 갱신합니다.
-
 ## 생성되는 폴더 구조
 
 - `%USERPROFILE%\Develop` (`개발`)
