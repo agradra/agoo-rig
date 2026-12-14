@@ -1,0 +1,57 @@
+{
+  "app_dir_name": "agoo-rig",
+  "folders": [
+    {
+      "path": "Develop",
+      "display_name": "개발",
+      "icon": "dev.ico"
+    },
+    {
+      "path": "Custom",
+      "display_name": "커스텀",
+      "icon": "custom.ico"
+    },
+    {
+      "path": "Develop/Game",
+      "icon": "dev_detail/Game.ico"
+    },
+    {
+      "path": "Develop/Hardware",
+      "icon": "dev_detail/Hardware.ico"
+    },
+    {
+      "path": "Develop/Invest",
+      "icon": "dev_detail/Invest.ico"
+    },
+    {
+      "path": "Develop/Lab",
+      "icon": "dev_detail/Lab.ico"
+    },
+    {
+      "path": "Develop/Mobile",
+      "icon": "dev_detail/Mobile.ico"
+    },
+    {
+      "path": "Develop/Support",
+      "icon": "dev_detail/Support.ico"
+    },
+    {
+      "path": "Develop/Tool",
+      "icon": "dev_detail/Tool.ico"
+    },
+    {
+      "path": "Develop/Web",
+      "icon": "dev_detail/Web.ico"
+    },
+    {
+      "path": "Develop/_Archive",
+      "display_name": "아카이브",
+      "icon": "dev_detail/_Archive.ico"
+    },
+    {
+      "path": "Develop/_Temp",
+      "display_name": "임시",
+      "icon": "dev_detail/_Temp.ico"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Changelog
+
+이 프로젝트의 주요 변경 사항을 버전별로 기록합니다.
+
+## [0.1.0] - 2026-12-14
+
+### Added
+- Windows 워크스페이스 폴더 자동 구성 CLI(`agoo-rig`) 초기 릴리즈
+  - `%USERPROFILE%\Develop` (`개발`), `%USERPROFILE%\Custom` (`커스텀`) 생성 및 커스텀 아이콘 적용
+  - `Develop` 하위 10개 폴더(`Game`, `Hardware`, `Invest`, `Lab`, `Mobile`, `Support`, `Tool`, `Web`, `_Archive`(`아카이브`), `_Temp`(`임시`)) 생성 및 아이콘 적용
+  - 탐색기 좌측 바(16/20/24px)와 기본 보기(32~256px)에 각각 대응하는 멀티 해상도 `dev.ico` 임베딩
+- 비파괴 & 멱등성 처리: 기존 폴더 및 내부 파일을 보존하며 UTF-16 LE(BOM) `desktop.ini`와 Win32 폴더/파일 속성(`+R`, `+H +S`)만 안전하게 갱신 후 `SHChangeNotify`로 탐색기 즉시 반영
+- `--dry-run` 및 `--base-dir <PATH>` 테스트용 CLI 옵션 지원
+- PowerShell 원라인 실행 부트스트래퍼(`run.ps1`, 실행 후 임시 바이너리 자동 삭제)
+- `v*` 태그 푸시 시 Windows 릴리즈 바이너리를 자동 빌드·배포하는 GitHub Actions 워크플로우(`.github/workflows/release.yml`)
