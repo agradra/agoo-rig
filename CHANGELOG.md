@@ -2,6 +2,17 @@
 
 이 프로젝트의 주요 변경 사항을 버전별로 기록합니다.
 
+## [0.1.2] - 2026-12-14
+
+### Changed
+- `Develop` 하위 아카이브·임시 폴더의 실제 영문 경로명에서 언더스코어(`_`) 제거 (`_Archive` → `Archive`, `_Temp` → `Temp`)
+- `README.md`의 폴더 구조 문서 업데이트
+
+## [0.1.1] - 2026-12-14
+
+### Changed
+- `README.md` 실행 방법 섹션의 안전성 안내 문구 정리
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
@@ -12,4 +23,4 @@
 - 비파괴 & 멱등성 처리: 기존 폴더 및 내부 파일을 보존하며 UTF-16 LE(BOM) `desktop.ini`와 Win32 폴더/파일 속성(`+R`, `+H +S`)만 안전하게 갱신 후 `SHChangeNotify`로 탐색기 즉시 반영
 - `--dry-run` 및 `--base-dir <PATH>` 테스트용 CLI 옵션 지원
 - PowerShell 원라인 실행 부트스트래퍼(`run.ps1`, 실행 후 임시 바이너리 자동 삭제)
-- `v*` 태그 푸시 시 Windows 릴리즈 바이너리를 자동 빌드·배포하는 GitHub Actions 워크플로우(`.github/workflows/release.yml`)
+- `main` 푸시 시 커밋 메시지의 버전(`vX.Y.Z`)으로 Windows 릴리즈 바이너리를 자동 빌드·배포하는 GitHub Actions 워크플로우(`.github/workflows/release.yml`)

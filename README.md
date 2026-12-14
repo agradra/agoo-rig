@@ -12,8 +12,8 @@ irm https://raw.githubusercontent.com/agradra/agoo-rig/main/run.ps1 | iex
 
 - `%USERPROFILE%\Develop` (`개발`)
   - `Game`, `Hardware`, `Invest`, `Lab`, `Mobile`, `Support`, `Tool`, `Web`
-  - `_Archive` (`아카이브`)
-  - `_Temp` (`임시`)
+  - `Archive` (`아카이브`)
+  - `Temp` (`임시`)
 - `%USERPROFILE%\Custom` (`커스텀`)
 
 ## 로컬 빌드 및 테스트

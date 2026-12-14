@@ -44,12 +44,12 @@
       "icon": "dev_detail/Web.ico"
     },
     {
-      "path": "Develop/_Archive",
+      "path": "Develop/Archive",
       "display_name": "아카이브",
       "icon": "dev_detail/_Archive.ico"
     },
     {
-      "path": "Develop/_Temp",
+      "path": "Develop/Temp",
       "display_name": "임시",
       "icon": "dev_detail/_Temp.ico"
     }
