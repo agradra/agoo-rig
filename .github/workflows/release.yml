@@ -31,8 +31,12 @@ jobs:
               $tag = "v0.0.0"
             }
           }
+          $pkgVer = $tag.TrimStart('v')
+          $cargoRaw = Get-Content Cargo.toml -Raw
+          $updated = [regex]::Replace($cargoRaw, '(?m)^version\s*=\s*"[^"]+"', "version = `"$pkgVer`"", 1)
+          Set-Content -Path Cargo.toml -Value $updated -NoNewline -Encoding utf8
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "Release tag: $tag"
+          Write-Host "Release tag: $tag (Cargo.toml version synced to $pkgVer)"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable

@@ -2,6 +2,11 @@
 
 이 프로젝트의 주요 변경 사항을 버전별로 기록합니다.
 
+## [0.2.2] - 2026-12-27
+
+### Fixed
+- `Cargo.toml` 버전을 `0.2.2`로 갱신하고, GitHub Actions 릴리즈 워크플로우(`.github/workflows/release.yml`)가 빌드 전 커밋 메시지의 버전을 `Cargo.toml`에 자동 동기화하도록 수정하여 CLI 출력 버전 불일치 해결
+
 ## [0.2.1] - 2026-12-27
 
 ### Changed
