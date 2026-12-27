@@ -2,6 +2,12 @@
 
 이 프로젝트의 주요 변경 사항을 버전별로 기록합니다.
 
+## [0.2.3] - 2026-12-27
+
+### Changed
+- 아이콘 자산 전체 내용 해시(`ICONS_HASH`) 기반 하위 폴더(`%LOCALAPPDATA%\agoo-rig\icons\<hash>\`)로 추출하도록 변경하여, 아이콘 업데이트 시 탐색기를 재시작하지 않고도 Windows 아이콘 캐시를 우회해 즉시 반영되도록 개선
+- 실행 완료 시 `SHChangeNotify(SHCNE_ASSOCCHANGED)` 및 `ie4uinit.exe -show` 호출과 구버전 아이콘 폴더/파일 자동 정리 로직 추가
+
 ## [0.2.2] - 2026-12-27
 
 ### Fixed

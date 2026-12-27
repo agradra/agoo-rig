@@ -5,13 +5,20 @@ use crate::config::FolderSpec;
 
 include!(concat!(env!("OUT_DIR"), "/embedded_icons.rs"));
 
-/// Extracts all embedded `.ico` files into `<local_app_data>/<app_dir_name>/icons/`.
-/// Existing icon files are safely overwritten to keep them up to date.
+/// Returns the short content hash of all embedded icon assets.
+pub fn icons_hash() -> &'static str {
+    ICONS_HASH
+}
+
+/// Extracts all embedded `.ico` files into `<icons_dir>/<ICONS_HASH>/`.
+/// Using a content-hashed subdirectory lets Explorer pick up updated icons immediately
+/// without restarting `explorer.exe`.
 pub fn extract_icons(icons_dir: &Path, dry_run: bool) -> Result<usize, String> {
+    let versioned_dir = icons_dir.join(ICONS_HASH);
     let mut count = 0usize;
 
     for (rel_str, data) in EMBEDDED_ICONS {
-        let mut dest = icons_dir.to_path_buf();
+        let mut dest = versioned_dir.clone();
         for part in rel_str.split('/') {
             dest.push(part);
         }
@@ -60,7 +67,7 @@ pub fn apply_folder(
     }
 
     let icon_rel_win = spec.icon.replace('/', "\\");
-    let icon_resource = format!("%LOCALAPPDATA%\\{app_dir_name}\\icons\\{icon_rel_win},0");
+    let icon_resource = format!("%LOCALAPPDATA%\\{app_dir_name}\\icons\\{ICONS_HASH}\\{icon_rel_win},0");
     let ini_content = build_desktop_ini(&icon_resource, spec.display_name.as_deref());
 
     let status_tag = if existed { "existing" } else { "create" };
@@ -97,6 +104,68 @@ pub fn apply_folder(
     );
 
     Ok(target_dir)
+}
+
+/// Removes stale icon files/directories under `icons_dir` that do not match the current `ICONS_HASH`.
+/// Errors are ignored on a best-effort basis in case Explorer still holds a brief lock on old icons.
+pub fn cleanup_stale_icons(icons_dir: &Path, dry_run: bool) -> usize {
+    if !icons_dir.exists() {
+        return 0;
+    }
+
+    let entries = match fs::read_dir(icons_dir) {
+        Ok(e) => e,
+        Err(_) => return 0,
+    };
+
+    let mut removed = 0usize;
+    for entry in entries.flatten() {
+        if entry.file_name() == ICONS_HASH {
+            continue;
+        }
+        let path = entry.path();
+        if dry_run {
+            println!("  [dry-run] remove stale icon entry -> {}", path.display());
+            removed += 1;
+            continue;
+        }
+
+        let res = if path.is_dir() {
+            fs::remove_dir_all(&path)
+        } else {
+            fs::remove_file(&path)
+        };
+        if res.is_ok() {
+            removed += 1;
+        }
+    }
+
+    removed
+}
+
+/// Notifies Windows Explorer of directory/icon changes and refreshes the icon cache non-disruptively.
+pub fn refresh_explorer_icon_cache(base_dir: &Path) {
+    notify_explorer_dir(base_dir);
+
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::Shell::{
+            SHChangeNotify, SHCNE_ASSOCCHANGED, SHCNF_FLUSH, SHCNF_IDLIST,
+        };
+
+        unsafe {
+            SHChangeNotify(
+                SHCNE_ASSOCCHANGED as i32,
+                SHCNF_IDLIST | SHCNF_FLUSH,
+                std::ptr::null(),
+                std::ptr::null(),
+            );
+        }
+
+        let _ = std::process::Command::new("ie4uinit.exe")
+            .arg("-show")
+            .status();
+    }
 }
 
 pub fn notify_explorer_dir(dir: &Path) {

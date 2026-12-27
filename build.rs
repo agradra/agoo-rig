@@ -24,6 +24,15 @@ fn collect_files(root: &Path, dir: &Path, out: &mut Vec<(String, PathBuf)>) {
     }
 }
 
+fn fnv1a_update(mut hash: u64, bytes: &[u8]) -> u64 {
+    const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
+    for &b in bytes {
+        hash ^= b as u64;
+        hash = hash.wrapping_mul(FNV_PRIME);
+    }
+    hash
+}
+
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let icons_root = manifest_dir.join("assets").join("icons");
@@ -33,7 +42,18 @@ fn main() {
     let mut files = Vec::new();
     collect_files(&icons_root, &icons_root, &mut files);
 
-    let mut code = String::from("pub static EMBEDDED_ICONS: &[(&str, &[u8])] = &[\n");
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for (rel, abs_path) in &files {
+        let data = fs::read(abs_path).expect("Failed to read icon file for hashing");
+        hash = fnv1a_update(hash, rel.as_bytes());
+        hash = fnv1a_update(hash, &[0u8]);
+        hash = fnv1a_update(hash, &data);
+    }
+    let icons_hash = format!("{hash:016x}");
+    let icons_hash_short = &icons_hash[..12];
+
+    let mut code = format!("pub const ICONS_HASH: &str = {icons_hash_short:?};\n");
+    code.push_str("pub static EMBEDDED_ICONS: &[(&str, &[u8])] = &[\n");
     for (rel, abs_path) in &files {
         println!("cargo:rerun-if-changed={}", abs_path.display());
         let abs_str = abs_path.to_string_lossy().replace('\\', "/");

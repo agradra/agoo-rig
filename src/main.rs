@@ -62,23 +62,31 @@ fn run() -> Result<(), String> {
 
     println!("agoo-rig v{}", env!("CARGO_PKG_VERSION"));
     println!("  Target base : {}", base_dir.display());
-    println!("  Icons store : {}", icons_dir.display());
+    println!(
+        "  Icons store : {}",
+        icons_dir.join(folder::icons_hash()).display()
+    );
     if opts.dry_run {
         println!("  Mode        : DRY-RUN (no changes will be made)");
     }
     println!();
 
-    println!("[1/2] Extracting embedded icons...");
+    println!("[1/3] Extracting embedded icons...");
     let extracted = folder::extract_icons(&icons_dir, opts.dry_run)?;
     println!("  -> {extracted} icon file(s) ready.\n");
 
-    println!("[2/2] Configuring workspace folders...");
+    println!("[2/3] Configuring workspace folders...");
     for spec in &cfg.folders {
         folder::apply_folder(&base_dir, &cfg.app_dir_name, spec, opts.dry_run)?;
     }
 
+    println!("\n[3/3] Refreshing Explorer icon cache & cleaning up old icons...");
     if !opts.dry_run {
-        folder::notify_explorer_dir(&base_dir);
+        folder::refresh_explorer_icon_cache(&base_dir);
+    }
+    let removed = folder::cleanup_stale_icons(&icons_dir, opts.dry_run);
+    if removed > 0 {
+        println!("  -> Cleaned up {removed} stale icon entry(s).");
     }
 
     println!("\nDone!");
